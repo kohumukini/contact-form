@@ -1,0 +1,47 @@
+/* Home-only overrides; shared styling lives in styles.css */
+body {
+    max-width: 816px;
+    min-height: 1056px;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+main ul {
+    padding-left: 32px;
+}
+
+.degree {
+    line-height: 1.1rem;
+}
+
+.entry-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.date {
+    margin-left: auto;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.custom-marker li::marker {
+    content: "> ";
+    font-weight: bold;
+}
+
+@media screen and (max-width: 480px) {
+    body {
+        max-width: 300px; /* re-assert: the base 816px above would otherwise beat styles.css's mobile rule */
+    }
+
+    main ul {
+        padding-left: 20px;
+    }
+}

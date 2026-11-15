@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="./styles/styles.css" >
+    <link rel="icon" href="./images/favicon_logo.png" >
+
+    <title>Contact Me!</title>
+
+    <script src="scripts/contact.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Contact Form</h1>
+        <%- include('partials/navbar') %>
+    </header>
+    <main>
+        <form id="contact-form" action="/submit-contact" method="post"> 
+            <fieldset id="contact-information">
+                <label for="fname">First Name
+                    <input type="text" id="fname" name="fname" placeholder="John">
+                    <p id="err-fname" class="err">*First Name is Required</p>
+                </label>
+
+                <label for="lname">Last Name
+                    <input type="text" id="lname" name="lname" placeholder="Doe">
+                    <p id="err-lname" class="err">*Last Name is Required</p>
+                </label>
+
+                <label for="title">Job Title
+                    <input type="text" id="title" name="title">
+                </label>
+
+                <label for="company">Company
+                    <input type="text" id="company" name="company" placeholder="Apple">
+                </label>
+
+                <label for="linkedin">Linkedin URL
+                    <input type="url" id="linkedin" name="linkedin">
+                    <p id="err-linkedin" class="err">*Proper Linkedin Address Must be Provided</p>
+                </label>
+
+                <label for="email">Email
+                    <input type="email" id="email" name="email" placeholder="john.doe@mail.com">
+                    <p id="err-email" class="err">*Valid Email Address Required</p>
+                    <p id="err-mailing" class="err">*Please Enter an Email</p>
+                </label>
+
+                <label for="meet">How did we meet?
+                    <select id="meet" name="meet" onchange="specify()">
+                        <option value="none">-- Select an Option --</option>
+                        <option value="event">At an Event</option>
+                        <option value="school">At College</option>
+                        <option value="work">At Work</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <p id="err-meet" class="err">*Please Choose an Option</p>
+                </label>
+
+                <label for="other" id="select-other">Other (please specify)
+                    <input type="text" id="other" name="select-other">
+                </label>
+                <p id="err-other" class="err">*Please Specify</p>
+
+                <label for="message">Message
+                    <textarea id="message" name="message" rows="7"></textarea>
+                </label>
+            </fieldset>
+            <fieldset id="messaging-options">
+                <label for="messaging-list">
+                    <input type="checkbox" name="messaging-list" id="messaging-list" value="true" onclick="showEmailFormat()">
+                    Please add me to your messaging list 
+                </label>
+
+                <p id="format-mail"><strong>Choose an email format:</strong>
+                    <label for="format-html">
+                        <input type="radio" name="format" id="format-html" value="html">
+                        <strong>HTML</strong>
+                    </label>
+                    <label for="format-text">
+                        <input type="radio" name="format" id="format-text" value="text">
+                        <strong>Text</strong>
+                    </label>
+                </p>
+            </fieldset>
+            <button type="submit">Submit</button>
+        </form>
+    </main>
+    <%- include('partials/footer') %>
+</body>
+</html>

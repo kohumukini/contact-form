@@ -7,23 +7,52 @@
     <link rel="stylesheet" href="./styles/styles.css" >
     <link rel="icon" href="./images/favicon_logo.png" >
 
+    <!-- Data Table Resources -->
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://cdn.datatables.net/3.1.4/js/dataTables.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/3.1.4/css/dataTables.dataTables.min.css">
+
     <title>Admin</title>
 </head>
-<body>
-    <% contacts.forEach(contact => { %>
-        <h2><%= contact.fname %> <%= contact.lname %></h2>        
-        <ul>
-            <li><%= contact.title%></li>
-            <li><%= contact.email%></li>
-            <li><%= contact.linkedin%></li>
-            <li><%= contact.meet%></li>
-            <li><%= contact["select-other"]%></li>
-            <li><%= contact.message%></li>
-            <li><%= contact.format%></li>
-            <li><%= contact["messaging-list"]%></li>
-            <li><%= contact.timestamp.toLocaleString()%></li>
-        </ul>
-    <% }); %>
+<body id="admin-body">
+    <header>
+        <h1>Contacts</h1>
+        <%- include('partials/navbar') %>
+    </header>
+    <table id="contact-table" class="display">
+        <thead>
+            <tr>
+                <th>Timestamp</th>
+                <th>Name</th>
+                <th>Title</th>
+                <th>Email</th>
+                <th>LinkedIn</th>
+                <th>Meeting Location</th>
+                <th>Meeting Location (other)</th>
+                <th>Message</th>
+                <th>Format</th>
+                <th>Messaging List</th>
+            </tr>
+        </thead>
+        <% contacts.forEach(contact => { %>
+            <tr>
+                <td><%= contact.timestamp.toLocaleString()%></td>
+                <td><%= contact.fname %> <%= contact.lname %></td>
+                <td><%= contact.title%></td>
+                <td><%= contact.email%></td>
+                <td><%= contact.linkedin%></td>
+                <td><%= contact.meet%></td>
+                <td><%= contact["select-other"]%></td>
+                <td><%= contact.message%></td>
+                <td><%= contact.format%></td>
+                <td><%= contact["messaging-list"]%></td>
+            </tr>
+        <% }) %>
+    </table>
     <%- include('partials/footer') %>
+    <script>
+        new DataTable('#contact-table');
+    </script>
 </body>
 </html>

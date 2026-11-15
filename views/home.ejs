@@ -1,92 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keali'i Ohumukini</title>
 
-    <link rel="stylesheet" href="./styles/styles.css" >
-    <link rel="icon" href="./images/favicon_logo.png" >
-
-    <title>Contact Me!</title>
-
-    <script src="scripts/contact.js" defer></script>
+    <link rel="icon" type="image/jpg" href="./images/favicon_logo.png">
+    <link rel="stylesheet" href="./styles/styles.css">
+    <link rel="stylesheet" href="./styles/home_styles.css">
 </head>
+
 <body>
     <header>
-        <h1>Contact Form</h1>
+        <h1>Keali'iahonui Ohumukini</h1>
+        <%- include('partials/navbar') %>
     </header>
     <main>
-        <form id="contact-form" action="/submit-contact" method="post"> 
-            <fieldset id="contact-information">
-                <label for="fname">First Name
-                    <input type="text" id="fname" name="fname" placeholder="John">
-                    <p id="err-fname" class="err">*First Name is Required</p>
-                </label>
-
-                <label for="lname">Last Name
-                    <input type="text" id="lname" name="lname" placeholder="Doe">
-                    <p id="err-lname" class="err">*Last Name is Required</p>
-                </label>
-
-                <label for="title">Job Title
-                    <input type="text" id="title" name="title">
-                </label>
-
-                <label for="company">Company
-                    <input type="text" id="company" name="company" placeholder="Apple">
-                </label>
-
-                <label for="linkedin">Linkedin URL
-                    <input type="url" id="linkedin" name="linkedin">
-                    <p id="err-linkedin" class="err">*Proper Linkedin Address Must be Provided</p>
-                </label>
-
-                <label for="email">Email
-                    <input type="email" id="email" name="email" placeholder="john.doe@mail.com">
-                    <p id="err-email" class="err">*Valid Email Address Required</p>
-                    <p id="err-mailing" class="err">*Please Enter an Email</p>
-                </label>
-
-                <label for="meet">How did we meet?
-                    <select id="meet" name="meet" onchange="specify()">
-                        <option value="none">-- Select an Option --</option>
-                        <option value="event">At an Event</option>
-                        <option value="school">At College</option>
-                        <option value="work">At Work</option>
-                        <option value="other">Other</option>
-                    </select>
-                    <p id="err-meet" class="err">*Please Choose an Option</p>
-                </label>
-
-                <label for="other" id="select-other">Other (please specify)
-                    <input type="text" id="other" name="select-other">
-                </label>
-                <p id="err-other" class="err">*Please Specify</p>
-
-                <label for="message">Message
-                    <textarea id="message" name="message" rows="7"></textarea>
-                </label>
-            </fieldset>
-            <fieldset id="messaging-options">
-                <label for="messaging-list">
-                    <input type="checkbox" name="messaging-list" id="messaging-list" value="true" onclick="showEmailFormat()">
-                    Please add me to your messaging list 
-                </label>
-
-                <p id="format-mail"><strong>Choose an email format:</strong>
-                    <label for="format-html">
-                        <input type="radio" name="format" id="format-html" value="html">
-                        <strong>HTML</strong>
-                    </label>
-                    <label for="format-text">
-                        <input type="radio" name="format" id="format-text" value="text">
-                        <strong>Text</strong>
-                    </label>
-                </p>
-            </fieldset>
-            <button type="submit">Submit</button>
-        </form>
+        <section id="education">
+            <h2>Education</h2>
+            <hr>
+            <p><strong>Green River College</strong></p>
+            <div class="degree entry-header">
+                <p>Bachelor of Applied Sciences in IT - Software Development</p>
+                <p class="date">Expected Jun. 2028</p>
+                <br>
+            </div>
+            <div class="degree entry-header">
+                <p>Associate of Applied Sciences - Data Analytics and Software Development</p>
+                <p class="date">Jun. 2026</p>
+            </div>
+        </section>
+        <section id="projects">
+            <h2>Projects</h2>
+            <hr>
+            <div class="single-project">
+                <div class="entry-header">
+                    <p><strong>Finalyze</strong> | <i>Python, FastAPI, Postgres (pgvector), Groq, React/TypeScript</i></p>
+                    <p class="date">Jul. 2026 - Present</p>
+                </div>
+                <ul class="project-description custom-marker">
+                    <li>Designed a Full-Stack Retrieval-Augmented Generation (RAG) platform to parse, query, and store
+                        dense financial documents
+                        enabling users to interact with an LLM contextualized upon stored documents.
+                    </li>
+                    <li>Integrated a custom ingestion and chunking pipeline to upsert generated vector embeddings into
+                        PostgreSQL via pgvector alongside tabular metadata for search retrieval</li>
+                    <li>Implemented FastAPI backend system customized with rate-limiting middleware preventing LLM
+                        provider throttling and RESTful API endpoints deployed live on Render</li>
+                </ul>
+            </div>
+        </section>
+        <section id="experience">
+            <h2>Experience</h2>
+            <hr>
+            <div class="experience-chunk">
+                <div class="entry-header">
+                    <p><strong>Technical Support Services Summer Temp</strong> | <i>Kent School District</i> - Kent, WA</p>
+                    <p class="date">Jun. 2026 - Sept. 2026</p>
+                </div>
+                <ul class="experience-desc custom-marker">
+                    <li>Drove inventory and asset management for a district-wide hardware refresh, personally scanning,
+                        palletizing, and processing over 10,000 devices</li>
+                    <li>Served as the warehouse primary point of contact for Technical Support Services, coordinating
+                        processes with peers and delegating tasks to eliminate bottlenecks and maintain continuous
+                        momentum</li>
+                    <li>Contributed to large-scale deployment efforts through mass-reimaging and hardware preparation to
+                        support back-to-school technology readiness across multiple schools within the district</li>
+                </ul>
+            </div>
+        </section>
+        <section id="technical-skills">
+            <h2>Technical Skills</h2>
+            <hr>
+            <ul class="custom-marker">
+                <li><strong>Languages:</strong> Python, HTML, CSS, C++, Java, SQL, TypeScript, JavaScript, SQL</li>
+                <li><strong>Libraries and Frameworks:</strong> FastAPI, PyTorch, Scikit-Learn, React, SQLAlchemy</li>
+                <li><strong>Tools:</strong>Docker, Github, Jupyter Notebook, VS Code, Claude Code, Linux</li>
+            </ul>
+        </section>
     </main>
-    <%- include('partials/footer') %>
 </body>
+
 </html>
