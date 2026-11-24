@@ -38,15 +38,15 @@
         <% contacts.forEach(contact => { %>
             <tr>
                 <td><%= contact.timestamp.toLocaleString()%></td>
-                <td><%= contact.fname %> <%= contact.lname %></td>
-                <td><%= contact.title%></td>
-                <td><%= contact.email%></td>
-                <td><%= contact.linkedin%></td>
-                <td><%= contact.meet%></td>
-                <td><%= contact["select-other"]%></td>
-                <td><%= contact.message%></td>
-                <td><%= contact.format%></td>
-                <td><%= contact["messaging-list"]%></td>
+                <td><%= contact.first_name %> <%= contact.last_name %></td>
+                <td><%= contact.job_title %></td>
+                <td><%= contact.email %></td>
+                <td><%= contact.linkedin_url %></td>
+                <td><%= contact.met_at %></td>
+                <td><%= contact.other %></td>
+                <td><%= contact.message %></td>
+                <td><%= contact.email_format %></td>
+                <td><%= contact.mailing_list ? "Yes" : "No" %></td>
             </tr>
         <% }) %>
     </table>

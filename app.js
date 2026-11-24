@@ -26,17 +26,24 @@ app.get("/", (req, res) => {
     res.render("home"); 
 });
 
-app.get("/admin", (req, res) => {
-    res.render("admin", { contacts });
+app.get("/admin", async (req, res) => {
+    try {
+        const [contacts] = await pool.query('SELECT * FROM contacts ORDER BY timestamp DESC');
+        console.log(contacts);
+        res.render("admin", { contacts })
+    } catch(err) {
+        console.log('Database error:', err);
+        res.status(500).render({ message: 'Sorry, we couldn\'t access the database. Please try again later.' })
+    } 
 });
 
 app.get("/contact", (req, res) => {
     res.render("contact"); 
-})
+});
 
 app.post("/submit-contact", async(req, res) => {
     const contact = req.body;
-    console.log(contact); 
+    console.log(contact);   
 
     const sql = `
     INSERT INTO contacts (
@@ -58,12 +65,16 @@ app.post("/submit-contact", async(req, res) => {
         contact["messaging-list"] === "true", // unchecked box isn't sent at all
         contact.format ?? null // no radio picked = not sent
     ]
+    try {
+        const [result] = await pool.execute(sql, params);
+        contact.id = result.insertId;
+        console.log("A new row was inserted with ID", contact.id); 
 
-    const [result] = await pool.execute(sql, params);
-    contact.id = result.insertId;
-    console.log("A new row was inserted with ID", contact.id); 
-
-    res.render('confirm', { contact });
+        res.render('confirm', { contact });
+    } catch (err) {
+        console.log("Database Error:", err); 
+        res.status(500).render({ message: 'Sorry, we couldn\'t save your message. Please try again later.' })
+    }
 });
 
 app.listen(PORT, () => {
