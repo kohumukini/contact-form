@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import mysql2 from "mysql2";
 import session from "express-session";
+import { validateForm } from "./validation.js";
 
 dotenv.config(); 
 
@@ -50,7 +51,7 @@ app.get("/admin", requireLogin, async (req, res) => {
 });
 
 app.get("/contact", (req, res) => {
-    res.render("contact"); 
+    res.render("contact", { errors: [] });
 });
 
 app.get("/portfolio", (req, res) => {
@@ -58,7 +59,8 @@ app.get("/portfolio", (req, res) => {
 });
 
 app.get("/login", (req, res) => {
-    res.render("login", { error: null });
+    if (req.session.login) res.redirect("/admin");
+    else res.render("login", { error: req.query.error ? "Invalid Username or Password" : null });
 });
 
 app.get('/logout', (req, res) => {
@@ -76,13 +78,16 @@ app.post("/login", (req, res) => {
             req.session.login = true; 
             res.redirect('/admin'); 
         } else {
-            res.render('login', { error: "Invalid Username or Password" });
+            res.redirect('/login?error=1');
         }
 });
 
 app.post("/submit-contact", async(req, res) => {
     const contact = req.body;
-    console.log(contact);   
+    console.log(contact);
+
+    const errors = validateForm(contact);
+    if (errors.length) return res.status(400).render("contact", { errors });
 
     const sql = `
     INSERT INTO contacts (
@@ -102,7 +107,7 @@ app.post("/submit-contact", async(req, res) => {
         contact["select-other"],
         contact.message,
         contact["messaging-list"] === "true", // unchecked box isn't sent at all
-        contact.format ?? null // no radio picked = not sent
+        contact["messaging-list"] === "true" ? contact.format : null // format only matters for subscribers
     ]
     try {
         const [result] = await pool.execute(sql, params);

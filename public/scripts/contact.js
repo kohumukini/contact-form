@@ -40,7 +40,7 @@ document.getElementById("contact-form").onsubmit = () => {
     }
 
     if (linkedinAddress) {
-        if (!linkedinAddress.startsWith("https://linkedin.com/in")) {
+        if (!/^https:\/\/(www\.)?linkedin\.com\/in\//.test(linkedinAddress)) {
             document.getElementById("err-linkedin").style.display = "block";
             isValid = false; 
         }
@@ -73,4 +73,5 @@ const specify = () => {
     }
 }
 
-specify(); 
+specify();
+showEmailFormat();

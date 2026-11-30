@@ -38,3 +38,17 @@ body {
     flex-direction: column;
     gap: 20px; 
 }
+
+@media screen and (max-width: 480px) {
+    body {
+        max-width: 300px; /* re-assert: the base 816px above would otherwise beat styles.css's mobile rule */
+    }
+
+    .project-body {
+        flex-direction: column;
+    }
+
+    .project-body img {
+        width: 100%;
+    }
+}

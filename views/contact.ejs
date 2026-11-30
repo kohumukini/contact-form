@@ -16,17 +16,26 @@
         <h1>Contact Form</h1>
         <%- include('partials/navbar') %>
     </header>
+
     <main>
+        <% if (errors.length) { %>
+            <ul class="form-errors" role="alert">
+                <% errors.forEach(error => { %>
+                    <li><%= error %></li>
+                <% }) %>
+            </ul>
+        <% } %>
+
         <form id="contact-form" action="/submit-contact" method="post"> 
             <fieldset id="contact-information">
                 <label for="fname">First Name
                     <input type="text" id="fname" name="fname" placeholder="John">
-                    <p id="err-fname" class="err">*First Name is Required</p>
+                    <span id="err-fname" class="err">*First Name is Required</span>
                 </label>
 
                 <label for="lname">Last Name
                     <input type="text" id="lname" name="lname" placeholder="Doe">
-                    <p id="err-lname" class="err">*Last Name is Required</p>
+                    <span id="err-lname" class="err">*Last Name is Required</span>
                 </label>
 
                 <label for="title">Job Title
@@ -39,13 +48,13 @@
 
                 <label for="linkedin">Linkedin URL
                     <input type="url" id="linkedin" name="linkedin">
-                    <p id="err-linkedin" class="err">*Proper Linkedin Address Must be Provided</p>
+                    <span id="err-linkedin" class="err">*Proper Linkedin Address Must be Provided</span>
                 </label>
 
                 <label for="email">Email
                     <input type="email" id="email" name="email" placeholder="john.doe@mail.com">
-                    <p id="err-email" class="err">*Valid Email Address Required</p>
-                    <p id="err-mailing" class="err">*Please Enter an Email</p>
+                    <span id="err-email" class="err">*Valid Email Address Required</span>
+                    <span id="err-mailing" class="err">*Please Enter an Email</span>
                 </label>
 
                 <label for="meet">How did we meet?
@@ -56,7 +65,7 @@
                         <option value="work">At Work</option>
                         <option value="other">Other</option>
                     </select>
-                    <p id="err-meet" class="err">*Please Choose an Option</p>
+                    <span id="err-meet" class="err">*Please Choose an Option</span>
                 </label>
 
                 <label for="other" id="select-other">Other (please specify)
@@ -76,11 +85,11 @@
 
                 <p id="format-mail"><strong>Choose an email format:</strong>
                     <label for="format-html">
-                        <input type="radio" name="format" id="format-html" value="html">
+                        <input type="radio" name="format" id="format-html" value="HTML">
                         <strong>HTML</strong>
                     </label>
                     <label for="format-text">
-                        <input type="radio" name="format" id="format-text" value="text">
+                        <input type="radio" name="format" id="format-text" value="Text">
                         <strong>Text</strong>
                     </label>
                 </p>

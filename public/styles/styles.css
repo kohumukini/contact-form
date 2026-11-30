@@ -51,10 +51,16 @@ nav ul {
     list-style-type: none;
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     gap: 15px;
     justify-content: center;
     align-items: center;
     max-width: 1200px;
+}
+
+nav li:not(:last-child)::after {
+    content: "|";
+    margin-left: 10px;
 }
 
 nav li:first-child {
@@ -138,16 +144,8 @@ a:active {
     margin: 10px 0; 
 }
 
-#format-mail {
-    display: none;
-}
-
-#select-other {
-    display: none;
-}
-
 button {
-    max-width: 12%;
+    align-self: flex-start;
     padding: 10px 8px;
     font-weight: bold; 
     background-color: green;
@@ -157,8 +155,14 @@ button {
     margin-top: 1rem;
 }
 
-.err, .login-error { color: red; }
+.err, .login-error, .form-errors { color: red; }
 .err { display: none; }
+.form-errors { list-style-position: inside; }
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
 
 footer {
     margin: 0 auto; 
@@ -173,5 +177,10 @@ footer {
 
     nav ul {
         gap: 0;
+    }
+
+    #contact-information {
+        display: flex;
+        flex-direction: column;
     }
 }
