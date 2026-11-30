@@ -1,0 +1,40 @@
+body {
+    max-width: 816px;
+}
+
+.project {
+    margin-bottom: 2rem;  
+}
+
+.github-link {
+    display: flex;
+    flex-direction: row; 
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.github-link a { margin-right: -10px; }
+
+.project-body {
+    display: flex; 
+    flex-direction: row; 
+    gap: 8px; 
+    align-items: center; 
+    justify-content: space-between;
+    margin-top: 1rem; 
+}
+
+.project-body img {
+    width: 300px; 
+    height: auto; 
+    flex-shrink: 0;
+    border: 1px solid #ddd; 
+    border-radius: .25rem; 
+}
+
+.project-description {
+    flex: 1; 
+    display: flex; 
+    flex-direction: column;
+    gap: 20px; 
+}

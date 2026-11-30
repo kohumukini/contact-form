@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+
+    <link rel="icon" type="image/jpg" href="./images/favicon_logo.png">
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/portfolio_styles.css">
+</head>
+<body>
+    <header>
+        <h1>Portfolio</h1>
+        <%- include('partials/navbar') %>
+    </header>
+    <main>
+        <!-- Start of Projects -->
+        <section class="project" id="fcc_map">
+            <div class="entry-header">
+                <h2>FCC Radio Station Interactive Map</h2>
+                <div class="github-link">
+                    <p class="date">Jul. 2026 - Present</p>
+                    <p><a href="https://github.com/Perez-64/P48">Github Repo</a></p>
+                </div>
+            </div>
+            <hr>
+            <div class="project-body">
+                <img src="/images/fcc_demo_image.png" >
+                <div class="project-description">
+                    <p><strong>Role:</strong> Frontend Developer</p>
+                    <p>
+                        A web app that maps over 10,000 radio stations across the US registered by the FCC.
+                        Implemented Leaflet for an interactive mapping system, alongside radio station filtering. 
+                    </p>
+                    <p><i>[HTML] [JavaScript] [Python] [Leaflet]</i></p>
+                </div>
+            </div>
+        </section>
+
+<!-- Separator -->
+
+        <section class="project" id="fcc_map">
+            <div class="entry-header">
+                <h2>GBA Sharks Game</h2>
+                <div class="github-link">
+                    <p class="date">Apr. 2026 - Jun. 2026</p>
+                    <p><a href="https://github.com/AngieBrown1/microjamC24">Github Repo</a></p>
+                </div>
+            </div>
+            <hr>
+            <div class="project-body">
+                <img src="/images/gba_game_demo_image.png" >
+                <div class="project-description">
+                    <p><strong>Role:</strong> Co-Game Dev</p>
+                    <p>Gameboy advance microgame where the player swims in the ocean, dodging sea creatures and surviving. </p>
+                    <p><i>[C++] [Docker]</i></p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <%- include('partials/footer') %>
+</body>
+</html>
