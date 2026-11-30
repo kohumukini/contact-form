@@ -157,10 +157,8 @@ button {
     margin-top: 1rem;
 }
 
-.err {
-    color: red; 
-    display: none;  
-}
+.err, .login-error { color: red; }
+.err { display: none; }
 
 footer {
     margin: 0 auto; 

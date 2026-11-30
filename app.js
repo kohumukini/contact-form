@@ -1,6 +1,7 @@
-import express from "express"
-import dotenv from "dotenv"
-import mysql2 from "mysql2"
+import express from "express";
+import dotenv from "dotenv";
+import mysql2 from "mysql2";
+import session from "express-session";
 
 dotenv.config(); 
 
@@ -17,8 +18,19 @@ const pool = mysql2.createPool({
     port: process.env.DB_PORT,
 }).promise();
 
+function requireLogin(req, res, next) {
+    if (req.session.login) next(); 
+    else res.redirect('/login')
+}
+
 app.use(express.static('public'));
 app.use(express.urlencoded({ extended: true})); 
+
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false
+}));
 
 app.set("view engine", "ejs")
 
@@ -26,14 +38,14 @@ app.get("/", (req, res) => {
     res.render("home"); 
 });
 
-app.get("/admin", async (req, res) => {
+app.get("/admin", requireLogin, async (req, res) => {
     try {
         const [contacts] = await pool.query('SELECT * FROM contacts ORDER BY timestamp DESC');
         console.log(contacts);
         res.render("admin", { contacts })
     } catch(err) {
         console.log('Database error:', err);
-        res.status(500).render({ message: 'Sorry, we couldn\'t access the database. Please try again later.' })
+        res.status(500).render("error", { message: 'Sorry, we couldn\'t access the database. Please try again later.' })
     } 
 });
 
@@ -43,7 +55,30 @@ app.get("/contact", (req, res) => {
 
 app.get("/portfolio", (req, res) => {
     res.render("portfolio")
-})
+});
+
+app.get("/login", (req, res) => {
+    res.render("login", { error: null });
+});
+
+app.get('/logout', (req, res) => {
+    req.session.destroy(() => {
+        res.redirect('/login');
+    })
+});
+
+app.post("/login", (req, res) => {
+    const username = req.body.username; 
+    const password = req.body.password; 
+
+    if (username === process.env.ADMIN_USER && 
+        password === process.env.ADMIN_PASSWORD) {
+            req.session.login = true; 
+            res.redirect('/admin'); 
+        } else {
+            res.render('login', { error: "Invalid Username or Password" });
+        }
+});
 
 app.post("/submit-contact", async(req, res) => {
     const contact = req.body;
@@ -77,7 +112,7 @@ app.post("/submit-contact", async(req, res) => {
         res.render('confirm', { contact });
     } catch (err) {
         console.log("Database Error:", err); 
-        res.status(500).render({ message: 'Sorry, we couldn\'t save your message. Please try again later.' })
+        res.status(500).render("error", { message: 'Sorry, we couldn\'t save your message. Please try again later.' })
     }
 });
 
