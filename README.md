@@ -2,7 +2,7 @@
 
 A personal site built with Node.js, Express, EJS and MySQL: resume, project portfolio, a contact form, and a password-protected admin page listing contact submissions
 
-**Deployed URL:** 
+**Deployed URL:** [Portfolio Site](http://165.232.153.101:3002)
 
 ## Run locally
 
